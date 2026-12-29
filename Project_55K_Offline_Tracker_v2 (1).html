@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="tl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111827"><title>PROJECT 55K — Offline Tracker</title>
+<style>
+:root{--bg:#0b1220;--panel:#121c2d;--panel2:#19263a;--line:#29384e;--txt:#eef4fb;--muted:#9aabc0;--green:#39c58a;--blue:#7db7ff;--red:#ff8585;--gold:#f2c66d}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:15px system-ui,-apple-system,Segoe UI,Roboto,sans-serif}main{max-width:760px;margin:auto;padding:18px 14px 44px}.head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}.brand{font-weight:850;letter-spacing:.08em;font-size:18px}.tag{font-size:11px;color:var(--green);border:1px solid #246b53;padding:5px 9px;border-radius:30px}.hero,.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:17px;margin:12px 0}.hero{background:linear-gradient(145deg,#15283a,#111a29)}.muted{color:var(--muted)}.small{font-size:12px}.big{font-size:34px;font-weight:850;letter-spacing:-1px;margin:5px 0}.green{color:var(--green)}.blue{color:var(--blue)}.red{color:var(--red)}.gold{color:var(--gold)}.bar{height:11px;background:#26354a;border-radius:30px;overflow:hidden;margin:12px 0 7px}.bar>i{display:block;height:100%;background:var(--green);width:0}.row{display:flex;justify-content:space-between;gap:12px;align-items:center}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.metric{background:var(--panel2);border-radius:13px;padding:12px;min-width:0}.metric b{display:block;font-size:20px;margin-top:4px;overflow-wrap:anywhere}.section{font-weight:800;margin:19px 2px 8px;font-size:16px}.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.tab{border:1px solid var(--line);background:var(--panel2);color:var(--txt);padding:11px 6px;border-radius:11px;font-weight:700}.tab.active{border-color:var(--green);background:#15382f;color:#baf5dc}label{display:block;color:var(--muted);font-size:12px;margin:12px 0 6px}input,select{width:100%;background:#0c1523;color:var(--txt);border:1px solid var(--line);border-radius:11px;padding:12px;font:inherit;outline:none}input:focus,select:focus{border-color:var(--green)}button{cursor:pointer;font:inherit}.primary{width:100%;background:var(--green);color:#062116;border:0;border-radius:11px;padding:13px;font-weight:850;margin-top:14px}.secondary{background:var(--panel2);color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:9px 12px}.danger{color:var(--red);border-color:#74404a}.entry{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}.entry:last-child{border:0}.entry .amt{font-weight:800;white-space:nowrap}.empty{padding:22px;text-align:center;color:var(--muted);background:var(--panel2);border-radius:12px}.notice{font-size:12px;line-height:1.5;color:var(--muted);background:#172337;border-radius:12px;padding:12px;margin-top:12px}.hidden{display:none!important}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{flex:1}.foot{text-align:center;color:var(--muted);font-size:11px;margin-top:20px}@media(min-width:600px){main{padding-top:28px}.big{font-size:40px}}
+</style></head>
+<body><main>
+<div class="head"><div><div class="brand">PROJECT 55K</div><div class="muted small">Camera Investment Fund</div></div><span class="tag">OFFLINE • PERSONAL</span></div>
+<section class="hero">
+ <div class="row"><span class="muted small">CAMERA FUND SAVINGS</span><span class="muted small">GOAL ₱55,000</span></div>
+ <div class="big green" id="fund">₱0.00</div><div class="bar"><i id="progress"></i></div>
+ <div class="row small"><span id="percent" class="green">0% complete</span><span id="remaining" class="muted">₱55,000 left</span></div>
+</section>
+<div class="grid">
+ <div class="metric"><span class="muted small">TOTAL INCOME</span><b class="blue" id="incomeTotal">₱0</b></div>
+ <div class="metric"><span class="muted small">TOTAL EXPENSES</span><b class="red" id="expenseTotal">₱0</b></div>
+ <div class="metric"><span class="muted small">CAMERA DEPOSITS</span><b class="green" id="depositTotal">₱0</b></div>
+ <div class="metric"><span class="muted small">CASH LEFT*</span><b class="gold" id="cashLeft">₱0</b></div>
+</div>
+<div class="notice">*Cash left = recorded income − recorded expenses − camera-fund deposits. Ipon ay hindi gastos; hiwalay lang itong inilaan sa camera fund.</div>
+<div class="section">Mag-record ng transaksyon</div>
+<div class="card">
+ <div class="tabs"><button class="tab active" data-tab="income">Kita</button><button class="tab" data-tab="expense">Gastos</button><button class="tab" data-tab="deposit">Ipon</button></div>
+ <form id="entryForm">
+  <div id="incomeFields"><label>Customer / bilang ng gupit</label><input id="clients" type="number" min="1" step="1" placeholder="Hal. 2"><label>Presyo kada gupit (₱)</label><input id="rate" type="number" min="0" step="0.01" value="70"><div class="notice" id="incomePreview">Kita: ₱0.00</div></div>
+  <div id="expenseFields" class="hidden"><label>Halaga ng gastos (₱)</label><input id="expenseAmount" type="number" min="0.01" step="0.01" placeholder="Hal. 30"></div>
+  <div id="depositFields" class="hidden"><label>Halaga ng hulog sa Camera Fund (₱)</label><input id="depositAmount" type="number" min="0.01" step="0.01" placeholder="Hal. 50"></div>
+  <label>Petsa</label><input id="date" type="date" required>
+  <label>Maikling detalye (opsyonal)</label><input id="note" maxlength="70" placeholder="Hal. 2 customer / pamasahe / hulog"><button class="primary" type="submit" id="saveBtn">I-save ang kita</button>
+ </form>
+</div>
+<div class="section row"><span>Mga record</span><select id="filter" style="width:auto;padding:8px"><option value="all">Lahat</option><option value="income">Kita</option><option value="expense">Gastos</option><option value="deposit">Ipon</option></select></div>
+<section class="card" id="records"><div class="empty">Wala pang record. Magsimula sa unang kita mo.</div></section>
+<div class="section">Buod ngayong buwan</div>
+<div class="grid"><div class="metric"><span class="muted small">KITA</span><b class="blue" id="monthIncome">₱0</b></div><div class="metric"><span class="muted small">GASTOS</span><b class="red" id="monthExpense">₱0</b></div><div class="metric"><span class="muted small">IPON</span><b class="green" id="monthDeposit">₱0</b></div><div class="metric"><span class="muted small">NETONG CASH</span><b class="gold" id="monthNet">₱0</b></div></div>
+<div class="section">Backup ng records</div><div class="card"><div class="muted small">Naka-save ang records sa browser ng device na ito. Mag-download ng backup paminsan-minsan para hindi mawala kapag na-clear ang browser data o napalitan ang cellphone.</div><div class="actions" style="margin-top:12px"><button class="secondary" id="export">Download backup</button><button class="secondary" id="importBtn">Restore backup</button><input class="hidden" id="importFile" type="file" accept="application/json"></div><div class="notice">Offline ang app at hindi kailangan ng internet. Gamitin ang parehong browser/device para makita ang dati mong records.</div></div>
+<div class="notice" id="storageStatus" role="status">Sinusuri ang local storage...</div><div class="foot">PROJECT 55K · Simple records, malinaw na ipon.</div>
+</main>
+<script>
+(()=>{
+const KEY='project55k_offline_v1';let records=[];let tab='income';const $=id=>document.getElementById(id);const peso=n=>'₱'+Number(n||0).toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2});
+function load(){
+ try{
+  const raw=localStorage.getItem(KEY);
+  records=JSON.parse(raw||'[]');
+  if(!Array.isArray(records))records=[];
+  $('storageStatus').textContent='✓ Storage available. Dito naka-save ang records sa browser na ito.';
+ }catch(err){
+  records=[];
+  $('storageStatus').textContent='⚠ Hindi available ang browser storage. Posibleng naka-preview lang ang file o restricted ang browser.';
+ }
+}
+function save(){
+ try{localStorage.setItem(KEY,JSON.stringify(records));$('storageStatus').textContent='✓ Naka-save sa browser na ito. Hindi kailangan ng internet para mag-record.';render();return true}
+ catch(err){$('storageStatus').textContent='⚠ Hindi makapag-save ang browser. I-download agad ang backup at buksan ang file sa Chrome.';alert('Hindi ma-save ang record sa storage ng browser. I-download ang backup at tiyaking Chrome ang gamit.');return false}
+}
+function sum(type,arr=records){return arr.filter(x=>x.type===type).reduce((a,x)=>a+Number(x.amount),0)}
+function render(){const inc=sum('income'),exp=sum('expense'),dep=sum('deposit'),cash=inc-exp-dep,goal=55000,pct=dep/goal*100;$('fund').textContent=peso(dep);$('progress').style.width=Math.min(100,pct)+'%';$('percent').textContent=pct.toFixed(2)+'% complete';$('remaining').textContent=peso(Math.max(0,goal-dep))+' left';$('incomeTotal').textContent=peso(inc);$('expenseTotal').textContent=peso(exp);$('depositTotal').textContent=peso(dep);$('cashLeft').textContent=peso(cash);
+const now=new Date(),ym=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0'),m=records.filter(x=>x.date&&x.date.startsWith(ym)),mi=sum('income',m),me=sum('expense',m),md=sum('deposit',m);$('monthIncome').textContent=peso(mi);$('monthExpense').textContent=peso(me);$('monthDeposit').textContent=peso(md);$('monthNet').textContent=peso(mi-me-md);
+const f=$('filter').value,shown=[...records].reverse().filter(x=>f==='all'||x.type===f);$('records').innerHTML=shown.length?shown.map(x=>{const label=x.type==='income'?'Kita':x.type==='expense'?'Gastos':'Camera Fund';const cls=x.type==='income'?'blue':x.type==='expense'?'red':'green';const sign=x.type==='expense'?'-': '+';return `<div class="entry"><div><b>${label}</b><div class="muted small">${esc(x.date)}${x.note?' · '+esc(x.note):''}</div></div><div style="text-align:right"><div class="amt ${cls}">${sign}${peso(x.amount)}</div><button class="secondary danger small" style="padding:4px 8px;margin-top:5px" data-delete="${x.id}">Burahin</button></div></div>`}).join(''):'<div class="empty">Wala pang record sa napiling filter.</div>';
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function setTab(t){tab=t;document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));$('incomeFields').classList.toggle('hidden',t!=='income');$('expenseFields').classList.toggle('hidden',t!=='expense');$('depositFields').classList.toggle('hidden',t!=='deposit');$('saveBtn').textContent=t==='income'?'I-save ang kita':t==='expense'?'I-save ang gastos':'I-save ang hulog'}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>setTab(b.dataset.tab)));
+function preview(){const n=Number($('clients').value||0),r=Number($('rate').value||0);$('incomePreview').textContent='Kita: '+peso(n*r)}$('clients').addEventListener('input',preview);$('rate').addEventListener('input',preview);
+$('date').value=new Date().toISOString().slice(0,10);
+$('entryForm').addEventListener('submit',e=>{e.preventDefault();let amount=0,note=$('note').value.trim();if(tab==='income'){const n=Number($('clients').value),r=Number($('rate').value);if(!Number.isFinite(n)||n<=0||!Number.isFinite(r)||r<=0)return alert('Ilagay ang wastong bilang ng customer at presyo.');amount=n*r;note=(n+' gupit × '+peso(r)+(note?' · '+note:''))}else{amount=Number(tab==='expense'?$('expenseAmount').value:$('depositAmount').value);if(!Number.isFinite(amount)||amount<=0)return alert('Ilagay ang wastong halaga.');}if(tab==='deposit'&&sum('deposit')+amount>55000)return alert('Lalampas ito sa ₱55,000 target.');records.push({id:Date.now()+Math.random(),type:tab,amount,date:$('date').value,note});$('entryForm').reset();$('date').value=new Date().toISOString().slice(0,10);$('rate').value='70';preview();save();});
+$('records').addEventListener('click',e=>{const b=e.target.closest('[data-delete]');if(!b)return;if(confirm('Burahin ang record na ito?')){records=records.filter(x=>String(x.id)!==b.dataset.delete);save()}});$('filter').addEventListener('change',render);
+$('export').addEventListener('click',()=>{const blob=new Blob([JSON.stringify({app:'PROJECT 55K',version:1,records},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Project55K-backup.json';a.click();URL.revokeObjectURL(a.href)});
+$('importBtn').addEventListener('click',()=>$('importFile').click());$('importFile').addEventListener('change',async e=>{const file=e.target.files[0];if(!file)return;try{const data=JSON.parse(await file.text());if(!Array.isArray(data.records)||!data.records.every(x=>['income','expense','deposit'].includes(x.type)&&Number.isFinite(Number(x.amount))))throw Error();if(confirm('I-restore ang backup? Papalitan nito ang kasalukuyang records.')){records=data.records;save();alert('Na-restore ang backup.')}}catch{alert('Hindi mabasa ang backup file.')}e.target.value=''});
+load();render();
+})();
+</script></body></html>
